@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * MT GYM design tokens (Tailwind v4 CSS-first config).
+ * Deep black + midnight navy base with electric-blue neon accents.
+ */
+@theme {
+  --color-charcoal: #06080f;
+  --color-navy: #0c1426;
+  --color-steel: #10192e;
+  --color-steel-light: #172340;
+  --color-electric: #00a3ff;
+  --color-electric-soft: #56ccff;
+  --color-electric-deep: #0057ff;
+  --color-bone: #f4f7fb;
+  --color-ash: #94a3b8;
+
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Fluid type scale */
+  --text-kinetic: clamp(3.3rem, 11vw, 9.5rem);
+  --text-zone: clamp(2.4rem, 5.8vw, 5rem);
+  --text-lead: clamp(1.05rem, 1.35vw, 1.22rem);
+
+  --ease-forge: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-preloader: preloader 1.1s var(--ease-forge) infinite;
+  --animate-neon-pulse: neonPulse 3.2s ease-in-out infinite;
+
+  @keyframes preloader {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(320%); }
+  }
+
+  @keyframes neonPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 8px rgba(0, 163, 255, 0.55));
+    }
+    50% {
+      filter: drop-shadow(0 0 18px rgba(86, 204, 255, 0.9));
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-charcoal);
+    color: var(--color-bone);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 50% 0%, #0b152b 0%, #06080f 60%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-electric);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+  }
+
+  [data-zone-heading]:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Midnight-navy glass panel for readable cards over the 3D stage. */
+  .glass {
+    background: color-mix(in oklab, var(--color-steel) 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-electric-soft) 14%, transparent);
+    backdrop-filter: blur(16px) saturate(1.25);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    box-shadow: 0 20px 50px -28px rgba(0, 10, 30, 0.9);
+  }
+
+  .glass-strong {
+    background: color-mix(in oklab, var(--color-navy) 90%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-electric) 32%, transparent);
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: 0 24px 70px -24px rgba(0, 130, 255, 0.25);
+  }
+
+  .neon-card-active {
+    border-color: rgba(0, 163, 255, 0.78);
+    box-shadow:
+      0 0 0 1px rgba(86, 204, 255, 0.28),
+      0 26px 80px -28px rgba(0, 163, 255, 0.55);
+  }
+
+  .neon-btn {
+    background: linear-gradient(135deg, #00a3ff 0%, #0066ff 100%);
+    color: #ffffff;
+    box-shadow:
+      0 0 24px -4px rgba(0, 163, 255, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transition: transform 0.25s var(--ease-forge), box-shadow 0.25s var(--ease-forge), filter 0.25s ease;
+  }
+
+  .neon-btn:hover {
+    filter: brightness(1.1);
+    box-shadow:
+      0 0 34px -2px rgba(56, 189, 248, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .hud-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .stage-vignette {
+    background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 40%, rgba(6, 8, 15, 0.9) 100%);
+  }
+
+  .preloader-bar {
+    animation: var(--animate-preloader);
+  }
+
+  .neon-pulse {
+    animation: var(--animate-neon-pulse);
+  }
+
+  .kinetic-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1.5px var(--color-bone);
+    color: transparent;
+  }
+
+  .text-stroke-blue {
+    -webkit-text-stroke: 1.5px var(--color-electric-soft);
+    color: transparent;
+    text-shadow: 0 0 28px rgba(0, 163, 255, 0.35);
+  }
+}
+
+/* Booking drawer: native <dialog> animation. */
+dialog.booking {
+  transition:
+    opacity 0.35s var(--ease-forge),
+    transform 0.45s var(--ease-forge),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+  opacity: 0;
+  transform: translateX(24px);
+}
+dialog.booking[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog.booking[open] {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+dialog.booking::backdrop {
+  background: rgba(4, 7, 15, 0.78);
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 767px) {
+  dialog.booking,
+  dialog.booking[open] {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  dialog.booking {
+    transform: none;
+  }
+}
